@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZoomCap Editor</title>
+</head>
+<body>
+  <div id="app">
+    <div class="editor-loading" id="loading">
+      <p>Loading recording...</p>
+    </div>
+
+    <div class="editor-layout" id="editor" style="display: none;">
+      <!-- Header -->
+      <header class="editor-header">
+        <span class="editor-logo">ZoomCap Editor</span>
+        <div class="editor-header-actions">
+          <button id="auto-zoom-btn" class="btn btn-auto-zoom" style="display: none;">Auto-Zoom from Clicks</button>
+          <button id="export-btn" class="btn btn-export">Export MP4</button>
+        </div>
+      </header>
+
+      <!-- Preview Area (left 70%) -->
+      <div class="preview-area">
+        <div id="preview-container" class="preview-container"></div>
+        <div class="preview-controls">
+          <button id="play-btn" class="btn btn-play">&#9654;</button>
+          <span id="time-display" class="preview-time">00:00.000 / 00:00.000</span>
+          <div class="bg-picker">
+            <div class="bg-picker-group">
+              <span class="bg-picker-label">BG</span>
+              <button class="bg-swatch bg-swatch-active" data-bg="none" title="No Background"></button>
+              <button class="bg-swatch" data-bg="midnight" title="Midnight"></button>
+              <button class="bg-swatch" data-bg="indigo-purple" title="Indigo Purple"></button>
+              <button class="bg-swatch" data-bg="ocean" title="Ocean"></button>
+              <button class="bg-swatch" data-bg="sunset" title="Sunset"></button>
+              <button class="bg-swatch" data-bg="forest" title="Forest"></button>
+              <button class="bg-swatch" data-bg="warm" title="Warm"></button>
+            </div>
+            <div class="bg-picker-divider"></div>
+            <div class="bg-picker-group">
+              <span class="bg-picker-label">FRAME</span>
+              <button class="bg-swatch bg-swatch-frame" data-bg="macos" title="macOS Light">
+                <span class="frame-swatch-dots"><span style="background:#FF5F57"></span><span style="background:#FEBC2E"></span><span style="background:#28C840"></span></span>
+              </button>
+              <button class="bg-swatch bg-swatch-frame" data-bg="macos-dark" title="macOS Dark">
+                <span class="frame-swatch-dots frame-swatch-dots-dark"><span style="background:#FF5F57"></span><span style="background:#FEBC2E"></span><span style="background:#28C840"></span></span>
+              </button>
+              <button class="bg-swatch bg-swatch-frame" data-bg="browser" title="Browser">
+                <span class="frame-swatch-browser">⬜</span>
+              </button>
+              <button class="bg-swatch bg-swatch-frame" data-bg="minimal" title="Minimal">
+                <span class="frame-swatch-minimal">—</span>
+              </button>
+            </div>
+          </div>
+          <button id="crop-btn" class="btn btn-crop" title="Crop video">✂ Crop</button>
+        </div>
+      </div>
+
+      <!-- Keyframe Editor (right 30%) -->
+      <div id="keyframe-panel" class="keyframe-panel"></div>
+
+      <!-- Timeline (bottom full width) -->
+      <div class="timeline-area">
+        <div id="timeline-container" class="timeline-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Export Modal (hidden) -->
+  <div id="export-overlay" class="export-overlay" style="display: none;">
+    <div class="export-modal">
+      <h3>Exporting...</h3>
+      <div class="export-progress-bar">
+        <div id="export-progress-fill" class="export-progress-fill" style="width: 0%"></div>
+      </div>
+      <span id="export-percent" class="export-percent">0%</span>
+      <p id="export-error" class="export-error" style="display: none;"></p>
+    </div>
+  </div>
+</body>
+</html>

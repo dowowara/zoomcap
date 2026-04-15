@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=320">
+  <title>ZoomCap</title>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="logo">ZoomCap</h1>
+      <span id="status-text" class="status status-idle">Ready</span>
+    </header>
+
+    <!-- Recording-Ansicht (während Aufnahme) -->
+    <div id="recording-view" style="display: none;">
+      <div class="recording-indicator">
+        <span id="rec-dot" class="rec-dot"></span>
+        <span id="rec-timer" class="rec-timer">00:00</span>
+      </div>
+      <div class="recording-controls">
+        <button id="pause-btn" class="btn btn-pause">Pause</button>
+        <button id="stop-btn" class="btn btn-recording">Stop</button>
+      </div>
+    </div>
+
+    <!-- Idle-Ansicht (Start + Settings) -->
+    <div id="idle-view">
+      <button id="record-btn" class="btn btn-start">Start Recording</button>
+
+      <div id="settings" class="settings">
+        <div class="settings-section">
+          <span class="settings-label">Recording</span>
+          <div class="setting-row">
+            <label for="fps-select">FPS</label>
+            <select id="fps-select">
+              <option value="30">30 fps</option>
+              <option value="60" selected>60 fps</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <label for="resolution-select">Resolution</label>
+            <select id="resolution-select">
+              <option value="1920x1080" selected>1080p</option>
+              <option value="2560x1440">1440p</option>
+              <option value="3840x2160">4K</option>
+              <option value="auto">Auto</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <label for="quality-select">Quality</label>
+            <select id="quality-select">
+              <option value="8000000">Standard (8 Mbps)</option>
+              <option value="16000000" selected>High (16 Mbps)</option>
+              <option value="20000000">Ultra (20 Mbps)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <span class="settings-label">Audio & Webcam</span>
+          <div class="setting-row">
+            <label for="audio-toggle">Tab Audio</label>
+            <label class="toggle">
+              <input type="checkbox" id="audio-toggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <label for="webcam-toggle">Webcam</label>
+            <label class="toggle">
+              <input type="checkbox" id="webcam-toggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <span class="settings-label">Zoom</span>
+          <div class="setting-row">
+            <label for="zoom-factor">Factor</label>
+            <div class="slider-group">
+              <input type="range" id="zoom-factor" min="1.0" max="4.0" step="0.1" value="2.0">
+              <span id="zoom-value" class="slider-value">2.0x</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <label for="trigger-mode">Trigger</label>
+            <select id="trigger-mode">
+              <option value="every-click">Every Click</option>
+              <option value="double-click">Double Click</option>
+              <option value="manual">Manual</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Processing-Ansicht -->
+    <div id="processing-view" style="display: none;">
+      <p class="processing-text">Saving recording...</p>
+    </div>
+  </div>
+</body>
+</html>
